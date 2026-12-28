@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Fast local check. The GitHub Actions workflow is the real gate.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+exec python3 scripts/check_manifest_versions.py --staged
